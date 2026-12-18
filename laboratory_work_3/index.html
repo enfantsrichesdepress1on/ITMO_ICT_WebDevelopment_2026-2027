@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Лабораторная работа 3 - Веб-программирование — лабораторная работа 3</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Веб-программирование — лабораторная работа 3</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Главная</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Лабораторная работа 3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practice_31/" class="nav-link">Практика 3.1</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practice_32/" class="nav-link">Практика 3.2</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../practice_31/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#no-3" class="nav-link">Лабораторная работа № 3 — Страхование</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Цель и структура проекта</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Модель базы данных</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#djoser" class="nav-link">Авторизация Djoser</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#crud" class="nav-link">CRUD</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#get-" class="nav-link">Вложенные GET-запросы</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_4" class="nav-link">Приём и увольнение агента</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#18" class="nav-link">Аналитические запросы варианта 18</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#http-" class="nav-link">HTTP-коды</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_7" class="nav-link">Проверка</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="no-3">Лабораторная работа № 3 — Страхование</h1>
+<h2 id="_1">Цель и структура проекта</h2>
+<p>Цель — реализовать REST API для учёта страховых договоров с физическими и юридическими лицами. <code>insurance/models.py</code> содержит модели, <code>serializers.py</code> — преобразование объектов в JSON и проверку входных данных, <code>views.py</code> — обработку запросов, <code>analytics.py</code> — запросы ORM и расчёт итогов. <code>urls.py</code> определяет маршруты. <code>config/settings.py</code> подключает PostgreSQL, DRF и Djoser.</p>
+<h2 id="_2">Модель базы данных</h2>
+<p><img alt="ER-схема модели страхования" src="../insurance_schema.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Основные данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization</td>
+<td>Код, полное и краткое наименование, адрес, номер банка, специализация</td>
+</tr>
+<tr>
+<td>Person</td>
+<td>ФИО, возраст</td>
+</tr>
+<tr>
+<td>RiskCategory</td>
+<td>Название категории риска</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>ФИО, паспорт, телефон, email</td>
+</tr>
+<tr>
+<td>EmploymentContract</td>
+<td>Номер, агент, дата подписания, начало и конец работы (необязательный)</td>
+</tr>
+<tr>
+<td>InsuranceContract</td>
+<td>Номер, тип, агент, организация или физлицо, дата заключения, срок, страховая сумма для индивидуального договора</td>
+</tr>
+<tr>
+<td>ContractRate</td>
+<td>Договор, категория риска, страховая сумма на одного сотрудника</td>
+</tr>
+<tr>
+<td>ContractMember</td>
+<td>Договор, сотрудник, тариф его категории</td>
+</tr>
+<tr>
+<td>InsuranceCase</td>
+<td>Договор, застрахованное лицо, дата, причина, решение, размер выплаты</td>
+</tr>
+</tbody>
+</table>
+<p>Связь Agent–InsuranceContract: один агент заключает много договоров, договор принадлежит одному агенту. Связь InsuranceContract–Person для коллективного договора реализована как many-to-many через ContractMember; через ContractRate устанавливается категория сотрудника и величина страховой суммы. Один тариф может применяться к нескольким сотрудникам. Organization–InsuranceContract, Agent–EmploymentContract, InsuranceContract–InsuranceCase и Person–InsuranceCase — связи один ко многим. Для индивидуального договора используется отдельный внешний ключ <code>person</code>. У каждого страхового договора только один страхователь (организация либо физлицо).</p>
+<p>Фрагмент модели:</p>
+<pre><code class="language-python">agent = models.ForeignKey('Agent', on_delete=models.PROTECT, related_name='contracts')
+employees = models.ManyToManyField('Person', through='ContractMember', related_name='collective_contracts')
+</code></pre>
+<p><code>related_name='contracts'</code> позволяет получить все договоры агента через <code>agent.contracts.all()</code>. <code>person.collective_contracts.all()</code> возвращает коллективные договоры сотрудника. <code>ContractMember</code> хранит дополнительный параметр связи — ссылку на тариф категории риска.</p>
+<h3 id="_3">Принятые правила</h3>
+<ul>
+<li>Договор действует с даты начала по дату окончания включительно; дата подписания не позже начала действия.</li>
+<li>Трудовой договор действует с начала по последний рабочий день включительно. <code>end_date=null</code> — бессрочный договор; увольнение записывает последний рабочий день, не удаляя агента и историю его договоров. Периоды работы одного агента не пересекаются.</li>
+<li>Индивидуальная страховая сумма хранится в договоре. Для коллективного договора сумма покрытия равна сумме страховых сумм по всем застрахованным сотрудникам с учётом их тарифов. Сумма самих тарифов категорий и фактические выплаты также выводятся отдельно. Денежные суммы хранятся в <code>DecimalField</code> и выдаются строкой с двумя знаками после запятой, в условных денежных единицах одной валюты.</li>
+<li>Коллективный договор создаётся поэтапно: договор, тарифы, затем сотрудники. Пустой коллективный договор до добавления сотрудников имеет страховую сумму 0. Категория риска назначается в рамках конкретного договора. Один сотрудник может фигурировать в нескольких договорах.</li>
+<li>Одобренная выплата положительна и не больше страховой суммы сотрудника по конкретному случаю. Для отказа и рассмотрения выплата равна 0. В отчёте суммируются только одобренные выплаты, а не страховые лимиты. Лимит трактуется как максимальная выплата за один случай (не совокупный лимит всех случаев).</li>
+<li>Тип и страхователь уже заключённого договора, принадлежность тарифа и сотрудника к договору не меняются через PATCH/PUT. Можно изменить номер, агента, срок, индивидуальную сумму, размер тарифа и назначенный сотруднику тариф в том же договоре при сохранении корректности ранее внесённых случаев.</li>
+<li>В БД есть ограничения уникальности, дат и денежных полей. Межтабличные правила проверяются сериализаторами API. Удаление договора удаляет его тарифы, состав и случаи. Удаление связанного справочника, агента или сотрудника защищено (409). Удаление отдельного участника при наличии его страхового случая запрещено.</li>
+<li>Роль директора определяется флагом <code>is_staff</code>. Создать директора можно через <code>createsuperuser</code>. Обычные авторизованные пользователи могут работать с данными страхования, но не могут создавать, менять, удалять агентов и трудовые договоры, нанимать и увольнять. Для учебного сервиса допускается общая видимость данных среди авторизованных пользователей; это не модель защиты промышленной системы.</li>
+</ul>
+<h2 id="djoser">Авторизация Djoser</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Endpoint</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/auth/users/</code></td>
+<td>Регистрация: <code>username</code>, <code>email</code>, <code>password</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/login/</code></td>
+<td>Вход: <code>username</code>, <code>password</code>; возвращает <code>auth_token</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/auth/users/me/</code></td>
+<td>Данные текущего пользователя</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/logout/</code></td>
+<td>Удаление токена</td>
+</tr>
+</tbody>
+</table>
+<p>Пример регистрации и входа:</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:8000/auth/users/ \
+  -H 'Content-Type: application/json' \
+  -d '{&quot;username&quot;:&quot;student&quot;,&quot;email&quot;:&quot;student@example.test&quot;,&quot;password&quot;:&quot;LearnApi!2026Strong&quot;}'
+curl -X POST http://127.0.0.1:8000/auth/token/login/ \
+  -H 'Content-Type: application/json' \
+  -d '{&quot;username&quot;:&quot;student&quot;,&quot;password&quot;:&quot;LearnApi!2026Strong&quot;}'
+</code></pre>
+<p>Скопируйте <code>auth_token</code> в переменную <code>TOKEN</code>:</p>
+<pre><code class="language-bash">TOKEN='полученный_токен'
+curl http://127.0.0.1:8000/auth/users/me/ -H &quot;Authorization: Token $TOKEN&quot;
+curl http://127.0.0.1:8000/api/contracts/ -H &quot;Authorization: Token $TOKEN&quot;
+</code></pre>
+<p>Все маршруты <code>/api/</code> и <code>/practice/3.2/</code> требуют входа. В DRF Browsable API можно работать также через сессию (<code>/api-auth/login/</code>). Djoser предоставляет и стандартные маршруты пользователей/пароля.</p>
+<h2 id="crud">CRUD</h2>
+<p>Для каждого ресурса из таблицы <code>/api/&lt;resource&gt;/</code> поддерживает GET (список) и POST (создание), <code>/api/&lt;resource&gt;/&lt;id&gt;/</code> поддерживает GET, PUT (полная замена изменяемых полей), PATCH (частичное изменение), DELETE. Идентификаторы связанных объектов указываются числами. Списки не пагинируются, чтобы на защите видеть все учебные записи.</p>
+<table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Поля для записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>organizations</code></td>
+<td><code>code</code>, <code>full_name</code>, <code>short_name</code>, <code>address</code>, <code>bank_number</code>, <code>specialization</code></td>
+</tr>
+<tr>
+<td><code>persons</code></td>
+<td><code>full_name</code>, <code>age</code></td>
+</tr>
+<tr>
+<td><code>risk-categories</code></td>
+<td><code>name</code></td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td><code>full_name</code>, <code>passport</code>, <code>phone</code>, <code>email</code></td>
+</tr>
+<tr>
+<td><code>employment-contracts</code></td>
+<td><code>number</code>, <code>agent</code>, <code>signed_at</code>, <code>start_date</code>, <code>end_date</code> (можно null)</td>
+</tr>
+<tr>
+<td><code>contracts</code></td>
+<td><code>number</code>, <code>contract_type</code>, <code>agent</code>, <code>organization</code>, <code>person</code>, <code>signed_at</code>, <code>start_date</code>, <code>end_date</code>, <code>individual_sum</code></td>
+</tr>
+<tr>
+<td><code>rates</code></td>
+<td><code>contract</code>, <code>category</code>, <code>insured_sum</code></td>
+</tr>
+<tr>
+<td><code>members</code></td>
+<td><code>contract</code>, <code>person</code>, <code>rate</code></td>
+</tr>
+<tr>
+<td><code>cases</code></td>
+<td><code>contract</code>, <code>person</code>, <code>event_date</code>, <code>reason</code>, <code>decision</code>, <code>payout</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>contract_type</code>: <code>individual</code> или <code>collective</code>; <code>decision</code>: <code>pending</code>, <code>approved</code>, <code>rejected</code>.</p>
+<p>Создание коллективного договора, тарифов и сотрудников (ID подставить из GET-списков; даты — пример):</p>
+<p>POST <code>/api/contracts/</code></p>
+<pre><code class="language-json">{
+  &quot;number&quot;: &quot;C-001&quot;,
+  &quot;contract_type&quot;: &quot;collective&quot;,
+  &quot;agent&quot;: 1,
+  &quot;organization&quot;: 1,
+  &quot;signed_at&quot;: &quot;2026-12-01&quot;,
+  &quot;start_date&quot;: &quot;2026-12-01&quot;,
+  &quot;end_date&quot;: &quot;2027-12-01&quot;
+}
+</code></pre>
+<p>POST <code>/api/rates/</code></p>
+<pre><code class="language-json">{&quot;contract&quot;: 1, &quot;category&quot;: 1, &quot;insured_sum&quot;: &quot;100000.00&quot;}
+</code></pre>
+<p>POST <code>/api/members/</code></p>
+<pre><code class="language-json">{&quot;contract&quot;: 1, &quot;person&quot;: 1, &quot;rate&quot;: 1}
+</code></pre>
+<p>Создание индивидуального договора, POST <code>/api/contracts/</code>:</p>
+<pre><code class="language-json">{
+  &quot;number&quot;: &quot;I-001&quot;,
+  &quot;contract_type&quot;: &quot;individual&quot;,
+  &quot;agent&quot;: 1,
+  &quot;person&quot;: 1,
+  &quot;signed_at&quot;: &quot;2026-12-01&quot;,
+  &quot;start_date&quot;: &quot;2026-12-01&quot;,
+  &quot;end_date&quot;: &quot;2027-12-01&quot;,
+  &quot;individual_sum&quot;: &quot;200000.00&quot;
+}
+</code></pre>
+<p>Создание страхового случая, POST <code>/api/cases/</code>:</p>
+<pre><code class="language-json">{
+  &quot;contract&quot;: 1,
+  &quot;person&quot;: 1,
+  &quot;event_date&quot;: &quot;2026-12-10&quot;,
+  &quot;reason&quot;: &quot;Травма&quot;,
+  &quot;decision&quot;: &quot;pending&quot;,
+  &quot;payout&quot;: &quot;0.00&quot;
+}
+</code></pre>
+<p>Принятие решения: PATCH <code>/api/cases/1/</code>, тело <code>{"decision":"approved","payout":"10000.00"}</code>. Если уже одобренную выплату отменяют, одновременно установите <code>payout</code> в <code>0.00</code>.</p>
+<p>Пример CRUD-контроллера:</p>
+<pre><code class="language-python">class OrganizationViewSet(CRUDViewSet):
+    queryset = Organization.objects.order_by('id')
+    serializer_class = OrganizationSerializer
+</code></pre>
+<p><code>CRUDViewSet</code> наследуется от <code>ModelViewSet</code>; <code>DefaultRouter</code> создаёт стандартные маршруты. <code>ModelSerializer</code> выполняет сериализацию, десериализацию и валидацию данных. Дополнительные проверки реализованы в методах <code>validate</code>.</p>
+<h2 id="get-">Вложенные GET-запросы</h2>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET <code>/api/agents/&lt;id&gt;/contracts/</code></td>
+<td>Данные агента и массив полных объектов его договоров (1:N)</td>
+</tr>
+<tr>
+<td>GET <code>/api/contracts/&lt;id&gt;/employees/</code></td>
+<td>Список застрахованных сотрудников, состав договора и вложенные тарифы и категории (M:N)</td>
+</tr>
+</tbody>
+</table>
+<p>Например, вложенный сериализатор содержит <code>employees = PersonSerializer(many=True, read_only=True)</code>; сотрудник возвращается как объект с полями <code>id</code>, <code>full_name</code>, <code>age</code>, а не только ID.</p>
+<h2 id="_4">Приём и увольнение агента</h2>
+<p>Доступно директору (<code>is_staff=True</code>). Сначала создать агента через <code>/api/agents/</code>, затем:</p>
+<p>POST <code>/api/agents/1/hire/</code></p>
+<pre><code class="language-json">{&quot;number&quot;:&quot;EMP-001&quot;,&quot;signed_at&quot;:&quot;2026-12-10&quot;,&quot;start_date&quot;:&quot;2026-12-10&quot;}
+</code></pre>
+<p>POST <code>/api/agents/1/fire/</code></p>
+<pre><code class="language-json">{&quot;date&quot;:&quot;2026-12-10&quot;}
+</code></pre>
+<p>При увольнении закрывается трудовой договор, действующий на дату увольнения. Без поля <code>date</code> используется текущая дата. Сведения об агенте и ранее заключённых им договорах сохраняются. Если договор уже был закрыт более ранней датой, на новую дату увольнение невозможно (400). Приём после увольнения оформляется новым трудовым договором.</p>
+<h2 id="18">Аналитические запросы варианта 18</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>GET endpoint</th>
+<th>Параметры</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>/api/analytics/organizations/&lt;id&gt;/related/</code></td>
+<td><code>date</code> (необязательный, YYYY-MM-DD)</td>
+<td>Другие организации, имеющие действующие договоры с теми же агентами; без дублей, исходная организация исключена</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/api/analytics/agents/contracts/</code></td>
+<td><code>date_from</code>, <code>date_to</code></td>
+<td>Количество индивидуальных и коллективных договоров по дате заключения, для каждого агента, включая нулевые показатели</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/api/analytics/persons/&lt;id&gt;/colleagues/</code></td>
+<td><code>date</code> (необязательный)</td>
+<td>Все действующие коллективные договоры указанной персоны, полный список сотрудников каждого договора, включая выбранную персону</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>/api/analytics/case-payouts/</code></td>
+<td><code>date_from</code>, <code>date_to</code></td>
+<td>Суммы одобренных выплат по каждому типу договора по дате страхового случая</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>/api/analytics/organization-contracts/</code></td>
+<td>Нет</td>
+<td>Для каждой организации реквизиты всех договоров, тарифы, количество сотрудников, сумма покрытия по категориям, фактические выплаты и итог по организации</td>
+</tr>
+<tr>
+<td>Отчёт</td>
+<td><code>/api/reports/company/</code></td>
+<td><code>date</code> (необязательный)</td>
+<td>Число действующих договоров и страховые суммы по типам для каждого работающего агента, итоги по работающим агентам и по всей компании</td>
+</tr>
+</tbody>
+</table>
+<p>Если не передать <code>date</code>, берётся текущая дата. Все интервалы дат включают обе границы. Для запроса 2 и 4 обе даты обязательны, дата начала не позже даты окончания. Запрос 5 охватывает все договоры, поскольку в условии нет ограничения периода; <code>category_sum</code> — сумма тарифов категорий (один тариф на категорию), <code>total_insured_sum</code> — сумма покрытия с учётом количества сотрудников, <code>total_payout</code> — сумма фактических одобренных выплат.</p>
+<p>Пример фильтрации действующих договоров:</p>
+<pre><code class="language-python">InsuranceContract.objects.filter(
+    signed_at__lte=day, start_date__lte=day, end_date__gte=day
+)
+</code></pre>
+<p>Для запроса 2 применяется <code>Count('contracts', filter=...)</code>, чтобы подсчитать договоры каждого типа для всех агентов, включая агентов без договоров. Для запроса 4 используется группировка <code>values('contract__contract_type').annotate(total=Sum('payout'))</code>. В отчёте применяются <code>Exists</code> по трудовым договорам и <code>Sum('members__rate__insured_sum')</code> для расчёта страховой суммы по коллективному договору. При этом каждая запись договора учитывается один раз, независимо от числа сотрудников и страховых случаев. Действующие договоры уволенных агентов включаются в общую сумму компании, но не в раздел действующих агентов.</p>
+<h3 id="_5">Пример запросов</h3>
+<pre><code class="language-bash">curl 'http://127.0.0.1:8000/api/analytics/organizations/1/related/' -H &quot;Authorization: Token $TOKEN&quot;
+curl 'http://127.0.0.1:8000/api/analytics/agents/contracts/?date_from=2026-10-01&amp;date_to=2026-12-31' -H &quot;Authorization: Token $TOKEN&quot;
+curl 'http://127.0.0.1:8000/api/analytics/persons/1/colleagues/' -H &quot;Authorization: Token $TOKEN&quot;
+curl 'http://127.0.0.1:8000/api/analytics/case-payouts/?date_from=2026-10-01&amp;date_to=2026-12-31' -H &quot;Authorization: Token $TOKEN&quot;
+curl 'http://127.0.0.1:8000/api/analytics/organization-contracts/' -H &quot;Authorization: Token $TOKEN&quot;
+curl 'http://127.0.0.1:8000/api/reports/company/' -H &quot;Authorization: Token $TOKEN&quot;
+</code></pre>
+<p>При запуске <code>seed_demo</code> даты формируются относительно текущего дня; для запросов за период выбирайте диапазон от даты загрузки минус 60 дней до даты загрузки. ID в примерах предполагают пустую БД, уточняйте их через списки.</p>
+<h3 id="_6">Ожидаемые результаты для демонстрационных данных</h3>
+<p>В день загрузки:</p>
+<ul>
+<li>Запрос 1 для «Альфы»: «Бета»; «Дельта» исключается, поскольку договор истёк.</li>
+<li>Запрос 2 за 60 дней: у Орлова 2 коллективных и 1 индивидуальный договор; у Белова 0.</li>
+<li>Запрос 3 для Иванова: два коллективных договора C1 и C2 с тремя и двумя сотрудниками соответственно.</li>
+<li>Запрос 4: <code>individual=12000.00</code>, <code>collective=25000.00</code>.</li>
+<li>Запрос 5 для «Альфы»: сумма тарифов 450000.00, сумма покрытия сотрудников 350000.00, выплаты 25000.00.</li>
+<li>Отчёт: 3 работающих агента, 5 действующих договоров на 1210000.00 у работающих агентов; по фирме 6 действующих договоров на 1290000.00 (3 коллективных и 3 индивидуальных). Один действующий договор остался у бывшего агента.</li>
+</ul>
+<h2 id="http-">HTTP-коды</h2>
+<p>200 — успешное чтение или изменение; 201 — создание; 204 — удаление/выход; 400 — некорректные данные; 401 — нет авторизации; 403 — недостаточно прав; 404 — объект не найден; 409 — удаление конфликтует со связанной записью.</p>
+<h2 id="_7">Проверка</h2>
+<p><code>insurance/tests.py</code> проверяет все пять аналитических запросов, отчёт, вложенные ответы, CRUD, Djoser, права директора и ошибочные запросы. Тесты запускаются командой <code>python manage.py test</code>. Используется отдельная тестовая БД; рабочие записи не удаляются.</p>
+<p>Источник задания: <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/assignment/">ЛР3 — методические указания курса</a>.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
